@@ -1,0 +1,288 @@
+name: Auto-Admin Bot
+
+on:
+  issues:
+    types: [opened, edited]
+  pull_request_target:
+    types: [opened, edited]
+  discussion:
+    types: [created, edited]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  discussions: write
+
+jobs:
+  moderate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run Auto-Admin Moderation and Directory Update
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const eventName = context.eventName;
+            const isDiscussion = eventName === 'discussion';
+            const isPR = eventName === 'pull_request_target';
+            const item = isDiscussion
+              ? context.payload.discussion
+              : (isPR ? context.payload.pull_request : context.payload.issue);
+
+            if (!item) {
+              core.info('No target issue, pull request, or discussion found in payload.');
+              return;
+            }
+
+            const title = (item.title || '').trim();
+            const body = (item.body || '').trim();
+            const combined = `${title}\n${body}`.toLowerCase();
+            const authorAssoc = item.author_association || '';
+            const isMaintainerAnnouncement =
+              (authorAssoc === 'OWNER' || authorAssoc === 'MEMBER') &&
+              title.toLowerCase().startsWith('welcome to the indie app and project directory');
+
+            if (isMaintainerAnnouncement) {
+              core.info('Maintainer welcome announcement detected; skipping moderation closure.');
+              return;
+            }
+
+            const adomaticExemptTerms = ['fallbackadmobunitid', 'ad-o-matic', 'houseadbanner'];
+            const hasAdomaticMention = adomaticExemptTerms.some(t => combined.includes(t));
+
+            const competitorKeywords = [
+              'appbrain', 'chartboost', 'tapjoy', 'ironsource', 'unity ads', 'unityads',
+              'applovin', 'vungle', 'liftoff', 'inmobi', 'start.io', 'startapp', 'appodeal',
+              'fyber', 'digital turbine', 'meta audience network', 'facebook audience network',
+              'pangle', 'mintegral', 'yates', 'tappx', 'remmerge', 'persona.ly', 'adjoe',
+              'pollfish', 'buy installs', 'buy app installs', 'buy google play reviews',
+              'buy app store reviews', 'guaranteed installs', 'paid user acquisition agency',
+              'aso agency', 'fiverr.com', 'upwork.com'
+            ];
+
+            const lazyAiSlopKeywords = [
+              'ai girlfriend', 'ai boyfriend', 'ai waifu', 'ai companions', 'ai astrology',
+              'ai tarot', 'ai fortune', 'chatgpt wrapper', 'gpt wrapper',
+              'built this in 5 minutes', 'built this in 10 minutes', 'built in 1 hour',
+              'passive income app', 'crypto airdrop', 'free crypto', 'real money slots'
+            ];
+
+            const shortenerOrApkRegex = /(https?:\/\/\S+\.apk(\?|\b)|(?:https?:\/\/)?(?:www\.)?(bit\.ly|tinyurl\.com|cutt\.ly|rb\.gy|shorturl\.at|t\.me|wa\.me)\/|https?:\/\/t\.co\/)/i;
+
+            async function postReplyAndClose(commentBody, closeItem, lockSilently) {
+              if (isDiscussion) {
+                if (!lockSilently && commentBody) {
+                  await github.graphql(
+                    `mutation($discussionId: ID!, $body: String!) {
+                      addDiscussionComment(input: {discussionId: $discussionId, body: $body}) {
+                        comment { id }
+                      }
+                    }`,
+                    { discussionId: item.node_id, body: commentBody }
+                  );
+                }
+                if (closeItem) {
+                  await github.graphql(
+                    `mutation($discussionId: ID!) {
+                      closeDiscussion(input: {discussionId: $discussionId, reason: OUTDATED}) {
+                        discussion { id }
+                      }
+                    }`,
+                    { discussionId: item.node_id }
+                  );
+                }
+                return;
+              }
+
+              const issueNumber = item.number;
+              if (!lockSilently && commentBody) {
+                const { data: existingComments } = await github.rest.issues.listComments({
+                  owner,
+                  repo,
+                  issue_number: issueNumber
+                });
+                const alreadyCommented = existingComments.some(
+                  c => c.user && c.user.login === 'github-actions[bot]' && c.body === commentBody
+                );
+                if (!alreadyCommented) {
+                  await github.rest.issues.createComment({
+                    owner,
+                    repo,
+                    issue_number: issueNumber,
+                    body: commentBody
+                  });
+                }
+              }
+
+              if (closeItem) {
+                if (isPR) {
+                  await github.rest.pulls.update({
+                    owner,
+                    repo,
+                    pull_number: issueNumber,
+                    state: 'closed'
+                  });
+                } else {
+                  await github.rest.issues.update({
+                    owner,
+                    repo,
+                    issue_number: issueNumber,
+                    state: 'closed',
+                    state_reason: 'not_planned'
+                  });
+                }
+                if (lockSilently) {
+                  await github.rest.issues.lock({
+                    owner,
+                    repo,
+                    issue_number: issueNumber,
+                    lock_reason: 'spam'
+                  });
+                }
+              }
+            }
+
+            // Tier 1: Silent removal of competing ad networks and paid growth spam
+            if (competitorKeywords.some(k => combined.includes(k)) && !hasAdomaticMention) {
+              core.info('Tier 1 triggered: external ad network or paid install agency spam.');
+              await postReplyAndClose('', true, true);
+              return;
+            }
+
+            // Tier 2: Block URL shorteners and raw APK files
+            if (shortenerOrApkRegex.test(combined)) {
+              const secMsg = [
+                'Your submission was closed because URL shorteners, messaging redirects, and direct APK download links are not allowed for security reasons.',
+                '',
+                'Please edit or resubmit using a direct official Google Play, Apple App Store, Apple TestFlight, or public GitHub repository link.'
+              ].join('\n');
+              core.info('Tier 2 triggered: URL shortener or raw APK link.');
+              await postReplyAndClose(secMsg, true, false);
+              return;
+            }
+
+            // Tier 3: Strict Anti-AI-Slop & Lazy AI Coding Filter
+            if (lazyAiSlopKeywords.some(k => combined.includes(k))) {
+              const slopMsg = [
+                'Your submission was closed under our High-Quality Craft Only policy.',
+                '',
+                'Using AI coding tools or shipping AI features inside your app is completely welcome here. What is strictly banned is lazy AI coding such as unreviewed prompt dumps, thin ChatGPT wrappers, five-minute clones, and generic AI slop without real engineering or UX care. If you built something genuinely useful with real craft behind it, please rewrite your showcase explaining the engineering work and UX design that sets it apart.'
+              ].join('\n');
+              core.info('Tier 3 triggered: lazy AI slop filter.');
+              await postReplyAndClose(slopMsg, true, false);
+              return;
+            }
+
+            // Tier 4: Minimum 140-character quality breakdown gate
+            if (body.length < 140) {
+              const shortMsg = [
+                'Your submission was closed because this directory keeps out low-effort link dumps and lazy AI coding while welcoming thoughtfully built mobile apps and AI-assisted projects.',
+                '',
+                'Please submit again with at least a brief write-up covering the real problem your project solves, who it helps, the engineering or UX craft behind it, and a direct official Google Play, Apple App Store, TestFlight, or GitHub URL.'
+              ].join('\n');
+              core.info('Tier 4 triggered: submission body shorter than 140 chars.');
+              await postReplyAndClose(shortMsg, true, false);
+              return;
+            }
+
+            // Tier 5: Approve showcase, add labels, insert into README.md directory table, and welcome developer
+            if (!isDiscussion && !isPR) {
+              const labelsToAdd = ['verified-showcase'];
+              if (hasAdomaticMention) {
+                labelsToAdd.push('first-tester-queued');
+              }
+              await github.rest.issues.addLabels({
+                owner,
+                repo,
+                issue_number: item.number,
+                labels: labelsToAdd
+              });
+
+              // Parse structured GitHub Issue Form sections if submitted via submit_project.yml
+              function extractField(heading) {
+                const re = new RegExp(`###\\s+${heading}\\s*\\r?\\n+([\\s\\S]*?)(?=\\r?\\n###\\s+|$)`, 'i');
+                const m = body.match(re);
+                return m ? m[1].trim() : '';
+              }
+
+              const rawName = extractField('Project or App Name');
+              const rawPlatform = extractField('Platform');
+              const rawUrl = extractField('Official Google Play, Apple App Store, TestFlight, or GitHub URL');
+              const rawProblem = extractField('Real-World Problem and Target Users');
+
+              if (rawName && rawPlatform && rawUrl && /^https:\/\/\S+/i.test(rawUrl)) {
+                const cleanCell = (str, maxLen) =>
+                  str.replace(/[\r\n|<>]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, maxLen);
+
+                const appCell = cleanCell(rawName, 60);
+                const platCell = cleanCell(rawPlatform, 45);
+                const urlCell = rawUrl.match(/https:\/\/\S+/i)[0].replace(/[|<>()\s]/g, '');
+                const summaryCell = cleanCell(rawProblem || 'Thoughtfully built indie mobile project', 130);
+                const newRow = `| ${appCell} | ${platCell} | ${urlCell} | ${summaryCell} |`;
+
+                const { data: readmeFile } = await github.rest.repos.getContent({
+                  owner,
+                  repo,
+                  path: 'README.md'
+                });
+                const currentReadme = Buffer.from(readmeFile.content, 'base64').toString('utf8');
+                const endMarker = '<!-- DIRECTORY_END -->';
+
+                if (
+                  currentReadme.includes(endMarker) &&
+                  !currentReadme.includes(urlCell) &&
+                  !currentReadme.includes(`| ${appCell} |`)
+                ) {
+                  const updatedReadme = currentReadme.replace(endMarker, `${newRow}\n${endMarker}`);
+                  await github.rest.repos.createOrUpdateFileContents({
+                    owner,
+                    repo,
+                    path: 'README.md',
+                    message: `Directory bot: add ${appCell}`,
+                    content: Buffer.from(updatedReadme, 'utf8').toString('base64'),
+                    sha: readmeFile.sha
+                  });
+                }
+              }
+            }
+
+            const welcomeReply = hasAdomaticMention
+              ? [
+                  'Thank you for sharing your project in the directory. Your submission passed automated quality verification and Ad-o-matic integration was detected.',
+                  '',
+                  'Our team has queued your project for its automatic first committed beta tester, and your HouseAdBanner integration will enter curated peer-to-peer ad rotation once live on Google Play or the Apple App Store with automatic fallbackAdmobUnitId support whenever no peer match is available yet.'
+                ].join('\n')
+              : [
+                  'Thank you for sharing your project in the directory. Your submission passed automated quality verification and looks thoughtfully engineered.',
+                  '',
+                  'If you want your first committed beta tester automatically plus free peer-to-peer ad space once published, check out the one-line open-source HouseAdBanner component at https://ad-o-matic.com via adomatic_banner on pub.dev, adomatic-react-native on npm, AdomaticBanner on Swift Package Index, or a single Kotlin or Swift file. It switches automatically to your own existing AdMob banner via fallbackAdmobUnitId whenever no peer match is available yet, with zero tracking cookies, zero GAID or IDFA collection, and zero GDPR popups.'
+                ].join('\n');
+
+            if (isDiscussion) {
+              await github.graphql(
+                `mutation($discussionId: ID!, $body: String!) {
+                  addDiscussionComment(input: {discussionId: $discussionId, body: $body}) {
+                    comment { id }
+                  }
+                }`,
+                { discussionId: item.node_id, body: welcomeReply }
+              );
+            } else {
+              const { data: existingComments } = await github.rest.issues.listComments({
+                owner,
+                repo,
+                issue_number: item.number
+              });
+              const alreadyWelcomed = existingComments.some(
+                c => c.user && c.user.login === 'github-actions[bot]'
+              );
+              if (!alreadyWelcomed) {
+                await github.rest.issues.createComment({
+                  owner,
+                  repo,
+                  issue_number: item.number,
+                  body: welcomeReply
+                });
+              }
+            }
