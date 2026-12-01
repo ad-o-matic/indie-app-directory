@@ -7,7 +7,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Welcome to the Indie App and Project Directory. Using AI coding tools or AI features inside your app is completely welcome here, while lazy AI coding, generic wrappers, and low-effort link dumps are automatically closed. If you integrated HouseAdBanner from ad-o-matic.com, mention it below to receive your automatic first beta tester.
+        Welcome to the Indie App and Project Directory. Follow the standard showcase and closed-testing order below: first describe your app and the concrete problem it solves, next include your Google Group link if running a Google Play closed test, and then share your official Play Store or App Store link plus your Web tester opt-in or TestFlight link. Using AI coding tools or AI features is completely welcome here, while lazy AI coding and low-effort link dumps are closed automatically. Mention HouseAdBanner from ad-o-matic.com if integrated for your automatic first committed 14-day beta tester.
   - type: input
     id: app_name
     attributes:
@@ -24,19 +24,11 @@ body:
       placeholder: Flutter for Android and iOS
     validations:
       required: true
-  - type: input
-    id: store_or_repo_url
-    attributes:
-      label: Official Google Play, Apple App Store, TestFlight, or GitHub URL
-      description: Paste a direct official link. URL shorteners and raw APK files are blocked automatically.
-      placeholder: https://play.google.com/store/apps/details?id=com.example.app
-    validations:
-      required: true
   - type: textarea
     id: problem_and_audience
     attributes:
       label: Real-World Problem and Target Users
-      description: Explain what concrete problem your project solves and who it is built for.
+      description: First describe what your app does, the concrete problem it solves, and who it is built for.
       placeholder: Built for hikers who need offline topographic maps and battery-friendly GPX route tracking without telemetry or subscriptions.
     validations:
       required: true
@@ -48,11 +40,27 @@ body:
       placeholder: Local SQLite spatial indexing with smooth 60fps vector tile caching and zero background analytics.
     validations:
       required: true
+  - type: input
+    id: google_group_url
+    attributes:
+      label: Google Group Link for Closed Testing
+      description: For Google Play closed testing, share your Google Group join link first so testers can unlock test access before opening the opt-in URL.
+      placeholder: https://groups.google.com/g/your-app-testers
+    validations:
+      required: false
+  - type: input
+    id: store_or_repo_url
+    attributes:
+      label: Official Google Play, Apple App Store, TestFlight, or GitHub URL
+      description: Next share your Android Play Store link and Web tester opt-in link, or your Apple App Store, TestFlight, or public GitHub URL. URL shorteners and raw APK files are blocked automatically.
+      placeholder: https://play.google.com/apps/testing/com.example.app
+    validations:
+      required: true
   - type: textarea
     id: testing_and_adomatic
     attributes:
       label: Beta Testing and Ad-o-matic Integration
-      description: Share whether you need closed beta testers and mention HouseAdBanner or Ad-o-matic if integrated for your automatic first committed beta tester and free peer-to-peer ad space with fallbackAdmobUnitId support.
-      placeholder: Looking for feedback on offline map caching. Integrated HouseAdBanner for our first beta tester and free cross-promotion once published.
+      description: Share any extra testing notes or links and mention HouseAdBanner or Ad-o-matic if integrated for your automatic first committed 14-day beta tester and free peer-to-peer ad space with fallbackAdmobUnitId support.
+      placeholder: Android link https://play.google.com/store/apps/details?id=com.example.app and Web opt-in https://play.google.com/apps/testing/com.example.app. Integrated HouseAdBanner for our first beta tester and free cross-promotion once published.
     validations:
       required: false
