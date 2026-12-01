@@ -1,0 +1,19 @@
+# Indie App and Project Directory
+
+Welcome to the public Indie App and Project Directory under `ad-o-matic`, built for mobile developers and creators who care about real engineering and product craft. Share what you built, discover thoughtful indie apps, trade honest beta feedback, and grow organically without tracking SDKs or ad spend.
+
+Using AI coding assistants or shipping AI features inside your app is completely welcome here. What we ban across the directory is lazy AI coding such as unreviewed prompt dumps, thin wrappers, five-minute clones, and short link dumps without explanation.
+
+To add your Android, iOS, Flutter, React Native, or cross-platform project to the directory table below, open a showcase submission at https://github.com/ad-o-matic/indie-app-directory/issues/new?template=submit_project.yml and share the problem your app solves, your engineering or UX craft, and your official Google Play, Apple App Store, Apple TestFlight, or GitHub link. Our automated admin bot reviews every submission, adds verified apps directly to this table, and filters out low-effort spam automatically.
+
+Need your first closed-testing reviewer or extra organic visibility once launched? Any quality app that integrates the one-line open-source `HouseAdBanner` component from `ad-o-matic.com` and mentions it in its showcase automatically receives its first committed beta tester from our team. Once live on Google Play or the Apple App Store, that same component exchanges free peer-to-peer ad space across curated apps on the same operating system, or switches automatically to your own AdMob banner via `fallbackAdmobUnitId` whenever no peer match is available yet. Install options include `adomatic_banner` on pub.dev, `adomatic-react-native` on npm, `AdomaticBanner` on Swift Package Index, or a single Kotlin or Swift file from https://github.com/ad-o-matic/ad-o-matic-sdk with zero cookies, zero GAID or IDFA collection, and zero GDPR popups.
+
+You can also join our sister Reddit community at https://www.reddit.com/r/IndieAppSwap/ to discuss builds and swap peer testing.
+
+## Curated App and Project Directory
+
+<!-- DIRECTORY_START -->
+| Project | Platform | Official Link | Summary |
+| --- | --- | --- | --- |
+| Ad-o-matic Open-Source SDK | Android, iOS, Flutter, React Native | https://github.com/ad-o-matic/ad-o-matic-sdk | Zero-tracking one-line HouseAdBanner component for free peer-to-peer app cross-promotion and instant fallbackAdmobUnitId AdMob fallback |
+<!-- DIRECTORY_END -->

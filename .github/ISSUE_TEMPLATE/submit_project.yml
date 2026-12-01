@@ -1,0 +1,58 @@
+name: Showcase Your App or Project
+description: Submit your thoughtfully built mobile app or developer project to the public directory and swap beta testing.
+title: "[Showcase] "
+labels:
+  - beta-testers-wanted
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Welcome to the Indie App and Project Directory. Using AI coding tools or AI features inside your app is completely welcome here, while lazy AI coding, generic wrappers, and low-effort link dumps are automatically closed. If you integrated HouseAdBanner from ad-o-matic.com, mention it below to receive your automatic first beta tester.
+  - type: input
+    id: app_name
+    attributes:
+      label: Project or App Name
+      description: Enter the public name of your app or open-source project.
+      placeholder: PocketTrail Offline Maps
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      description: List your target platform such as Android, iOS, Flutter, React Native, or Cross-Platform.
+      placeholder: Flutter for Android and iOS
+    validations:
+      required: true
+  - type: input
+    id: store_or_repo_url
+    attributes:
+      label: Official Google Play, Apple App Store, TestFlight, or GitHub URL
+      description: Paste a direct official link. URL shorteners and raw APK files are blocked automatically.
+      placeholder: https://play.google.com/store/apps/details?id=com.example.app
+    validations:
+      required: true
+  - type: textarea
+    id: problem_and_audience
+    attributes:
+      label: Real-World Problem and Target Users
+      description: Explain what concrete problem your project solves and who it is built for.
+      placeholder: Built for hikers who need offline topographic maps and battery-friendly GPX route tracking without telemetry or subscriptions.
+    validations:
+      required: true
+  - type: textarea
+    id: engineering_craft
+    attributes:
+      label: Engineering and UX Craft
+      description: Share what separates your build from lazy AI slop or generic clones such as offline storage, custom UI, performance work, or privacy guarantees.
+      placeholder: Local SQLite spatial indexing with smooth 60fps vector tile caching and zero background analytics.
+    validations:
+      required: true
+  - type: textarea
+    id: testing_and_adomatic
+    attributes:
+      label: Beta Testing and Ad-o-matic Integration
+      description: Share whether you need closed beta testers and mention HouseAdBanner or Ad-o-matic if integrated for your automatic first committed beta tester and free peer-to-peer ad space with fallbackAdmobUnitId support.
+      placeholder: Looking for feedback on offline map caching. Integrated HouseAdBanner for our first beta tester and free cross-promotion once published.
+    validations:
+      required: false
