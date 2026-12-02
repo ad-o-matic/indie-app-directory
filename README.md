@@ -10,7 +10,7 @@ When posting a Google Play closed testing or TestFlight request, follow the stan
 
 Need your first closed-testing reviewer or extra organic visibility once launched? Any quality app that integrates the one-line open-source `HouseAdBanner` component from `ad-o-matic.com` and mentions it in its showcase automatically receives its first committed 14-day beta tester from our team. Once live on Google Play or the Apple App Store, that same component exchanges free peer-to-peer ad space across curated apps on the same operating system, or switches automatically to your own AdMob banner via `fallbackAdmobUnitId` whenever no peer match is available yet. Install options include `adomatic_banner` on pub.dev, `adomatic-react-native` on npm, `AdomaticBanner` on Swift Package Index, or a single Kotlin or Swift file from https://github.com/ad-o-matic/ad-o-matic-sdk with zero cookies, zero GAID or IDFA collection, and zero GDPR popups.
 
-You can also join our sister Reddit community at https://www.reddit.com/r/IndieAppSwap/ to discuss builds and swap peer testing.
+You can also join our sister Reddit communities at https://www.reddit.com/r/IndieAppSwap/ for curated showcases and 14-day peer testing and https://www.reddit.com/r/IndieAppSynergy/ to promote live apps and find synergistic cross-promotion or resource partners.
 
 ## Curated App and Project Directory
 
