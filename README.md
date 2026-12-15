@@ -18,4 +18,5 @@ You can also join our sister Reddit communities at https://www.reddit.com/r/Indi
 | Project | Platform | Official Link | Summary |
 | --- | --- | --- | --- |
 | Ad-o-matic Open-Source SDK | Android, iOS, Flutter, React Native | https://github.com/ad-o-matic/ad-o-matic-sdk | Zero-tracking one-line HouseAdBanner component for free peer-to-peer app cross-promotion and instant fallbackAdmobUnitId AdMob fallback |
+| yoio | Android (native Java) | https://github.com/bitchballout/yoio-bot | yoio is a Brazilian Portuguese-first Android chatbot for people who want conversational help, dictionary lookup and public-source  |
 <!-- DIRECTORY_END -->
