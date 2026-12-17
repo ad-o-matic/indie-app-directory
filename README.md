@@ -1,6 +1,6 @@
-# Indie App and Project Directory
+# <img src="https://ad-o-matic.com/icon-192.png?v=2" alt="Ad-o-matic" width="28" height="28" valign="middle" /> Indie App & Website Directory
 
-Welcome to the public Indie App and Project Directory under `ad-o-matic`, built for mobile developers and creators who care about real engineering and product craft. Share what you built, discover thoughtful indie apps, trade honest beta feedback, and grow organically without tracking SDKs or ad spend.
+Welcome to the public Indie App and Project Directory under `ad-o-matic`, built for indie mobile app developers and website/web-app creators (also compatible with the free zero-tracking [Ad-o-matic Website Banner via MCP](https://ad-o-matic.com/#websites)) who care about real engineering and product craft. Share what you built, discover thoughtful indie apps, trade honest beta feedback, and grow organically without tracking SDKs or ad spend.
 
 Using AI coding assistants or shipping AI features inside your app is completely welcome here. What we ban across the directory is lazy AI coding such as unreviewed prompt dumps, thin wrappers, five-minute clones, and short link dumps without explanation.
 
