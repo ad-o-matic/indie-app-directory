@@ -22,4 +22,5 @@ You can also join our sister Reddit communities at https://www.reddit.com/r/Indi
 | Cambler | iOS and Android | https://play.google.com/store/apps/details?id=com.trappist.cambler | I built and operate Cambler, an iOS and Android camera app for shooting classic CCD digicam, film, and camcorder looks. It is made |
 | PriceInfo Wallet | Android and iOS | https://play.google.com/store/apps/details?id=eu.priceinfo.mobile | PriceInfo Wallet helps shoppers find a receipt for a return, show a loyalty card at checkout and compare prices before buying. We  |
 | Sidefill | iOS (Safari extension for iPhone Duo, iOS 26. | https://apps.apple.com/app/id6830004679 | We're Trappist, the team behind Sidefill. On the iPhone Duo outer display, Safari reserves an 84 pt strip along the side for its c |
+| Lucid Dream Hero: Action RPG | Android (Unity) | https://play.google.com/store/apps/details?id=com.isleestudio.luciddreamhero | An action RPG for people who want a real game on their phone without a connection. The hero does nothing but sleep; in his dreams  |
 <!-- DIRECTORY_END -->
