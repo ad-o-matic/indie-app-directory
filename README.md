@@ -28,4 +28,5 @@ You can also join our sister Reddit communities at https://www.reddit.com/r/Indi
 | Overdrive Lab Agent | Hosted MCP connector with cross-platform clie | https://github.com/shifteddevlabs/overdrive-lab-agents | Independent makers and small teams often draft posts in an AI client, then copy them into a separate scheduler. Overdrive Lab Agen |
 | Died Here: Troll Game | iOS and iPadOS (iPhone and iPad) | https://apps.apple.com/us/app/died-here-troll-game/id6826750566?pt=128504976&ct=dh_adomatic&mt=8 | I made Died Here for people who like tricky platformers but get tired of guessing why a jump failed. Each room fits on one screen. |
 | Keypad Era | Cross-Platform: web browser, Windows, macOS,  | https://github.com/xianliflc/java_port_games | Java (J2ME) games from the keypad phone era are hard to run today. Keypad Era has unofficial ports of old Chinese ones that play i |
+| NoMo: Study Buddy & Focus Pet | iOS (iPhone, iOS 16 or later) | https://apps.apple.com/us/app/nomo-study-buddy-focus-pet/id6755971896 | I make NoMo for students who sit down to study and end up on their phone. You pick the apps that pull you away, start a session, a |
 <!-- DIRECTORY_END -->
