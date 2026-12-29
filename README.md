@@ -24,4 +24,5 @@ You can also join our sister Reddit communities at https://www.reddit.com/r/Indi
 | Sidefill | iOS (Safari extension for iPhone Duo, iOS 26. | https://apps.apple.com/app/id6830004679 | We're Trappist, the team behind Sidefill. On the iPhone Duo outer display, Safari reserves an 84 pt strip along the side for its c |
 | Lucid Dream Hero: Action RPG | Android (Unity) | https://play.google.com/store/apps/details?id=com.isleestudio.luciddreamhero | An action RPG for people who want a real game on their phone without a connection. The hero does nothing but sleep; in his dreams  |
 | Prism | Web app for desktop and mobile browsers, with | https://github.com/ThamaraiselvanS2005/prism | I maintain Prism for designers and developers who ship translated interfaces. A checkout button can pass an English review yet hid |
+| AI Health Export | iOS and iPadOS (iPhone and iPad) | https://apps.apple.com/us/app/ai-health-export/id6754156359 | AI Health Export helps people turn Apple Health history into a CSV they can open in a spreadsheet. Someone who tracks sleep and ac |
 <!-- DIRECTORY_END -->
